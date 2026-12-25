@@ -175,11 +175,11 @@ const QuestionCard = memo(function QuestionCard({
 
   return (
     <article className={`rounded-2xl p-3 sm:p-5 lg:p-6 ${panelClass}`}>
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="mb-10 flex flex-wrap items-center justify-center gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-sm font-bold text-blue-500">
+          {/* <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-sm font-bold text-blue-500">
             {String(index + 1).padStart(2, "0")}
-          </span>
+          </span> */}
           <div>
             <h3 className="text-sm font-bold sm:text-base" style={{ color: theme.color }}>
               Question {index + 1}
@@ -234,7 +234,7 @@ const QuestionCard = memo(function QuestionCard({
             </span>
           </span>
         </legend>
-        <p className={`-mt-1 text-[11px] sm:text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>
+        <p className={`mb-4 text-[11px] sm:text-xs ${isDark ? "text-slate-400" : "text-slate-500"}`}>
           Fill at least two options. You can leave the others blank.
           <span className="ml-1">({filledOptionCount}/4 filled)</span>
         </p>
@@ -249,7 +249,7 @@ const QuestionCard = memo(function QuestionCard({
           return (
             <div key={OPTION_LABELS[optionIndex]}>
               <div
-                className={`flex min-w-0 items-center gap-3 rounded-xl px-3 py-3 ring-1 transition focus-within:ring-2 sm:px-4 ${fieldClass} ${optionFieldError ? "ring-rose-500 focus-within:ring-rose-500" : ""}`}
+                className={`flex min-w-0 items-center gap-3 rounded-xl px-3 py-3 ring-1 transition focus-within:ring-2 mt-3 sm:px-4 ${fieldClass} ${optionFieldError ? "ring-rose-500 focus-within:ring-rose-500" : ""}`}
               >
                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${isDark ? "bg-[#3b4650] text-slate-200" : "bg-white text-slate-600"}`}>
                   {OPTION_LABELS[optionIndex]}
@@ -328,7 +328,7 @@ export default function ManualQuiz({ onSubmit }) {
   const { theme, mode } = useTheme();
   const isDark = mode === "dark";
 
-  const [name, setName] = useState("");
+  const [name, setName] = useState("Enter Quiz Title");
   const [nameTouched, setNameTouched] = useState(false);
   const [questions, setQuestions] = useState(() => [createQuestion()]);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -534,18 +534,18 @@ export default function ManualQuiz({ onSubmit }) {
 
       {/* Question carousel controls */}
       <section className="mt-7" aria-label="Question navigation">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-3 flex flex-wrap items-center justify-center gap-3">
           <div>
-            <h3 className="text-xs font-bold sm:text-sm" style={{ color: theme.color }}>
+            <h3 className="text-center text-xs font-bold sm:text-sm" style={{ color: theme.color }}>
               Your questions
             </h3>
             <p className={`mt-0.5 text-[11px] sm:text-xs ${mutedText}`}>
               {completedQuestions} of {questions.length} questions completed
             </p>
           </div>
-          <span className={`rounded-full px-2.5 py-1.5 text-[11px] font-semibold sm:px-3 sm:text-xs ${isDark ? "bg-[#30383d] text-slate-200" : "bg-white text-slate-600"}`}>
+          {/* <span className={`rounded-full px-2.5 py-1.5 text-[11px] font-semibold sm:px-3 sm:text-xs text-end ${isDark ? "bg-[#30383d] text-slate-200" : "bg-white text-slate-600"}`}>
             {questions.length} / {LIMITS.maxQuestions}
-          </span>
+          </span> */}
         </div>
 
         {/* Numbered navigation; scrolls horizontally on narrow screens. */}
@@ -638,11 +638,11 @@ export default function ManualQuiz({ onSubmit }) {
           type="button"
           onClick={addQuestion}
           disabled={atLimit}
-          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-blue-500/70 px-3 py-2.5 text-xs font-semibold sm:mt-4 sm:px-4 sm:py-3 sm:text-sm text-blue-600 transition hover:bg-blue-600/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
+          className="my-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-blue-500/70 px-3 py-2.5 text-xs font-semibold sm:mt-4 sm:px-4 sm:py-3 sm:text-sm text-blue-600 transition hover:bg-blue-600/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <PlusIcon /> Add another question
         </button>
-        <p className={`mt-2 text-center text-[11px] sm:text-xs ${mutedText}`}>
+        <p className={`mt-4 text-center text-[11px] sm:text-xs ${mutedText}`}>
           {atLimit
             ? `Maximum of ${LIMITS.maxQuestions} questions reached.`
             : "New questions open automatically. Select a number above to jump between questions."}
