@@ -28,7 +28,6 @@ const norm = (value) => value.trim().toLowerCase().replace(/\s+/g, " ");
 /** Pure validation: returns an error object per question. */
 function validateQuiz(name, questions) {
   const result = { name: null, questions: {}, count: 0 };
-
   if (!name.trim()) result.name = "Quiz name is required.";
   else if (name.trim().length < 3) {
     result.name = "Quiz name must be at least 3 characters.";
