@@ -174,12 +174,12 @@ const QuestionCard = memo(function QuestionCard({
 
   return (
     <article className={`rounded-2xl p-3 sm:p-5 lg:p-6 ${panelClass}`}>
-      <div className="mb-10 flex flex-wrap items-center justify-center gap-3">
-        <div className="flex min-w-0 items-center gap-3">
-          {/* <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-sm font-bold text-blue-500">
+      <div className="mb-10">
+        {/* <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-sm font-bold text-blue-500">
             {String(index + 1).padStart(2, "0")}
           </span> */}
-          <div>
+        <div className="items-center">
+          <div className=" text-center  ">
             <h3 className="text-sm font-bold sm:text-base" style={{ color: theme.color }}>
               Question {index + 1}
             </h3>
@@ -188,17 +188,18 @@ const QuestionCard = memo(function QuestionCard({
             </p>
           </div>
         </div>
-
-        {canRemove && (
-          <button
-            type="button"
-            onClick={() => onRemove(question.id)}
-            aria-label={`Remove question ${index + 1}`}
-            className="rounded-lg px-2.5 py-2 text-[11px] font-semibold text-rose-500 sm:px-3 sm:text-xs transition hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
-          >
-            Remove question
-          </button>
-        )}
+        <div className="text-end items-end">
+          {canRemove && (
+            <button
+              type="button"
+              onClick={() => onRemove(question.id)}
+              aria-label={`Remove question ${index + 1}`}
+              className="items-end rounded-lg px-2.5 py-2 text-[11px] font-semibold text-rose-500 sm:px-3 sm:text-xs transition hover:bg-rose-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+            >
+              Remove question
+            </button>
+          )}
+        </div>
       </div>
 
       <label htmlFor={`${uid}-question`} className="mb-2 block text-xs font-semibold sm:text-sm" style={{ color: theme.color }}>
@@ -498,7 +499,7 @@ export default function ManualQuiz({ onSubmit }) {
           Question Builder
         </h2>
         <p className={`mt-1 text-xs sm:text-sm ${mutedText}`}>
-          Create your quiz manually, one question at a time.
+          Create your quiz manually, Granular Authoring for each Question.
         </p>
       </header>
 
@@ -522,7 +523,7 @@ export default function ManualQuiz({ onSubmit }) {
             className={`w-full rounded-xl py-3 pl-3 pr-14 text-base outline-none ring-1 transition focus:ring-2 sm:py-3.5 sm:pl-4 sm:pr-16 sm:text-sm ${isDark
               ? "bg-[#222a30] text-white placeholder:text-slate-400 ring-white/10 focus:ring-blue-500"
               : "bg-white text-slate-800 placeholder:text-slate-400 ring-indigo-100 focus:ring-blue-600"
-            } ${nameError ? "ring-rose-500 focus:ring-rose-500" : ""}`}
+              } ${nameError ? "ring-rose-500 focus:ring-rose-500" : ""}`}
           />
           <span className={`pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs ${mutedText}`}>
             {name.length}/{LIMITS.name}
@@ -576,7 +577,7 @@ export default function ManualQuiz({ onSubmit }) {
                     : isComplete
                       ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-500"
                       : inactiveNav
-                  }`}
+                    }`}
                   aria-label={`Go to question ${index + 1}${isComplete ? ", completed" : ""}`}
                 >
                   {index + 1}
