@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import { House, Sparkles, SquarePen, CircleCheck, Zap, SlidersHorizontal } from "lucide-react"
+import { House, Sparkles, SquarePen, CircleCheck, Zap, SlidersHorizontal, HatGlasses } from "lucide-react"
 import { useTheme } from "../context/ThemeContext"
 import Navbar from "../components/Navbar"
 import Footer from "../components/Footer"
@@ -30,7 +30,7 @@ export default function Host() {
       </section>
       <section className="" style={{ backgroundColor: theme.backgroundColor }}>
         <div className="container mx-auto px-4 py-8 lg:py-12">
-          <div className="mx-auto grid max-w-6xl items-center grid-cols-1 gap-5 lg:grid-cols-2">
+          <div className="mx-auto grid max-w-6xl items-center grid-cols-1 gap-5 lg:grid-cols-3">
             <button
               type="button"
               onClick={() => setSelectedMode("ai")}
@@ -147,9 +147,64 @@ export default function Host() {
                 <span> Granular Authoring</span>
               </div>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setSelectedMode("ai")}
+              aria-pressed={selectedMode === "ai"}
+              className={`group relative isolate flex min-h-0 flex-col overflow-hidden rounded-2xl border-2 p-5 text-left transition-all duration-300 sm:p-6 ${selectedMode === "ai"
+                ? "border-blue-600 shadow-md shadow-blue-600/5 dark:border-blue-400  "
+                : " shadow-sm hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg  dark:hover:border-slate-300"
+                } ${mode == 'light' ? 'bg-white hover:bg-blue-100 border-slate-200 ' : 'bg-[#414648] border-[#39445A]'}`} style={{ color: theme.color }}
+            >
+              {selectedMode === "" && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-12 -right-10 -z-10 size-32 rounded-full bg-indigo-50 dark:bg-blue-500/5"
+                />
+              )}
+
+              <div className="flex w-full items-start justify-between gap-4">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-blue-700 text-white  transition-colors  dark:bg-blue-600 " >
+                  <HatGlasses size={28} />
+                </span>
+
+                {selectedMode === "ai" ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2 py-1 text-sm font-medium text-white dark:bg-blue-600">
+                    <CircleCheck size={16} />
+                    Selected
+                  </span>
+                ) : (
+                  <span className="rounded-full px-2 py-1 text-sm"  >
+                    AI Teacher
+                  </span>
+                )}
+              </div>
+
+              <div className="mt-4">
+                <h3 className="text-xl font-semibold tracking-tight sm:text-2xl mb-3" style={{ color: theme.color }}>
+                  Self Test
+                </h3>
+
+                <p className={`mt-2 text-base leading-6 ${mode == 'light' ? 'text-slate-500' : 'text-slate-200'}`}>
+                  Let ScoreFlex AI Teacher test your knowledge.
+                </p>
+              </div>
+
+              <div
+                className={`mt-4 flex items-center gap-2 text-sm font-medium sm:text-base ${selectedMode === "ai"
+                  ? "text-blue-700 dark:text-blue-400"
+                  : "text-slate-700 dark:text-slate-300"
+                  }`}
+              >
+                <Zap size={20} />
+                <span>Speed: ~4.2 seconds</span>
+              </div>
+            </button>
           </div>
         </div>
       </section>
+
       <section style={{ backgroundColor: theme.backgroundColor }}>
         <div className="container mx-auto  w-full py-10" >
           {selectedMode == 'ai' ? <AutomatedQuiz /> : <ManualQuiz />}
